@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Web Scraping a Lunch Menu</title>
+<meta content="Jekyll v3.9.5" name="generator"/>
+<meta content="Data Database Models" property="og:title"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="Turn a Python class into a database table, then create, read, update and delete its rows the way the LabRats backend stores website form submissions." name="description"/>
+<meta content="Turn a Python class into a database table, then create, read, update and delete its rows the way the LabRats backend stores website form submissions." name="twitter:description" property="og:description"/>
+<meta content="Open Coding" property="og:site_name"/>
+<meta content="article" property="og:type"/>
+<meta content="2026-12-01T00:00:00+00:00" property="article:published_time"/>
+<meta content="2026-12-01T00:00:00+00:00" property="article:modified_time"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Data Database Models" name="twitter:title"/>
+<!-- End Jekyll SEO tag -->
+<!-- Minima start custom head snippets -->
+<!-- Web app manifest: lets phones add the site to the Home Screen. iPhone and iPad only show
+     web push notifications (new direct messages) from a Home Screen web app. -->
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="OCS" name="apple-mobile-web-app-title"/>
+<!-- Favicon for browser tabs and bookmarks -->
+<!-- Support for Apple devices (iPhone/iPad homescreen icon) -->
+<!-- Support for modern browsers and pinned tabs -->
+<!-- Google Fonts - commonly used across the site -->
+<!-- Font Awesome 6 -->
+<!-- CodeMirror CSS -->
+<!-- CodeMirror JS -->
+<!-- CodeMirror selection highlighting addon -->
+<!-- Set up javaURI globally for OCS Analytics Tracker -->
+<!-- OCS Analytics Tracking Script (loaded on every page) -->
+<!-- Keyboard Shortcuts (Alt+Shift+key navigation, loaded on every page) -->
+<!-- AI A/B Test Engine SDK (passes site.baseurl for asset resolution) -->
+<!-- Minima end custom head snippets -->
+<link href="https://pages.opencodingsociety.com/assets/css/style.css" rel="stylesheet"/><style>html,body,main.page-content,.document-reader,.document-reader__panes,.document-reader__main,.opencs_root,.wrapper{position:static!important;max-height:none!important;height:auto!important;overflow:visible!important}.document-reader__panes{display:block!important}.document-reader__main{width:100%!important}.post-content textarea{display:block;width:100%;box-sizing:border-box;min-height:6em}.post-content section textarea{min-height:20em;background:#20242c;color:#e6edf6;padding:1em;font:14px/1.55 monospace}.post-content section{padding:1em}.post-content fieldset button{display:block;margin:.5em 0}</style></head>
+<body> <header class="site-header">
+<div class="wrapper"><a class="site-title" data-value="Open Coding" href="https://pages.opencodingsociety.com/" rel="author">
+<img alt="Logo" id="site-logo" src="https://pages.opencodingsociety.com/images/logo.png"/>
+</a><nav class="site-nav">
+<input class="nav-trigger" id="nav-trigger" type="checkbox"/>
+<label for="nav-trigger">
+<span class="menu-icon">
+<svg height="15px" viewbox="0 0 18 15" width="18px">
+<path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"></path>
+</svg>
+</span>
+</label>
+<div class="trigger"><a class="page-link" data-course-entry="" data-default-course="csse" href="https://pages.opencodingsociety.com/navigation/courses/csse/">CSSE</a><a class="page-link" href="https://pages.opencodingsociety.com/topics/">Topics</a><a class="page-link" href="https://pages.opencodingsociety.com/grades/">Grades</a><a class="page-link" href="https://pages.opencodingsociety.com/capstone/">Capstone</a><a class="page-link" href="https://pages.opencodingsociety.com/login" id="loginArea">Login</a>
+</div>
+<a aria-label="Messages" class="dm-bell" hidden="" href="https://pages.opencodingsociety.com/dm" id="dmBell" title="Messages">
+<svg aria-hidden="true" focusable="false" height="22" viewbox="0 0 24 24" width="22">
+<path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm7 5H7v-2h7v2zm3-6H7V6h10v2z"></path>
+</svg>
+<span aria-hidden="true" class="dm-bell-badge" hidden="" id="dmBellBadge"></span>
+</a>
+</nav></div>
+</header>
+<main aria-label="Content" class="page-content">
+<div class="wrapper">
+<div class="opencs_root">
+<div class="document-reader" data-baseurl="" data-default-course="csp" data-document-reader="" data-document-url="/csp/database-models/" data-index-url="/assets/js/projects/courses/reader/data.json" data-membership='{"csp":{"week":15}}'>
+<div class="document-reader__panes">
+<div class="document-reader__main" data-reader-main="">
+<style>
+  /* === Post Header === */
+  .post-header h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .page-description {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 1rem;
+  }
+
+  /* === Meta Info (date, author, reading time) === */
+  .post-meta {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+  }
+
+  .post-meta time {
+    font-weight: 500;
+  }
+
+  /* === Category & Breadcrumb Links === */
+  .category-tags-link {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    margin: 0.1rem;
+    font-size: 0.85rem;
+    background: #f5f5f5;
+    border-radius: 999px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .category-tags-link:hover {
+    background: #e0e0e0;
+  }
+
+  .post-header {
+    margin-bottom: 1rem;
+  }
+
+  .post-header-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .post-primary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.78rem;
+    border: 1px solid #1d4ed8;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.83rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .post-primary-link:hover,
+  .post-primary-link:focus-visible {
+    background: #1d4ed8;
+    border-color: #1e40af;
+    color: #ffffff;
+  }
+
+  .post-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #374151;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .post-secondary-link:hover,
+  .post-secondary-link:focus-visible {
+    background: #eef2f7;
+    border-color: #9ca3af;
+    color: #1f2937;
+  }
+
+  .post-header a.category-tags-link {
+    margin-right: 0.3rem;
+  }
+
+  /* === Main Content Styling === */
+  .post-content {
+    line-height: 1.7;
+    font-size: 1rem;
+  }
+
+  .post-content h2,
+  .post-content h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.3rem;
+  }
+
+  /* === Comments Section Separator === */
+  .post-content+div,
+  .post-content+section {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+  }
+
+  /* Assignment submission widget styling (self-assessment, forms, file
+     upload, code-runner summary, status) lives in the sitewide
+     _sass/open-coding/lesson-player.scss now, shared with the other layout
+     branch, so both respect the user theme system consistently instead of
+     maintaining two hardcoded copies. */
+</style>
+<article class="post h-entry" itemscope="" itemtype="http://schema.org/BlogPosting">
+<header class="post-header">Categories: <a class="category-tags-link">JavaScript</a> <a class="category-tags-link">Web-Scraping</a><p class="post-meta">Dec 1, 2026 · Nathan Trieu</p><h3>Web Scraping a Lunch Menu</h3><p class="page-description">Scrape a lunch menu with JavaScript to find sandwiches under five dollars.</p></header>
+<div class="post-content e-content" itemprop="articleBody"><h2 id="1-reference-guide-on-your-own">1. Reference Guide (On Your
+Own)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>What it does</th>
+<th>Example from the lunch menu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HTML source</td>
+<td>Holds the markup returned by a page</td>
+<td>Each menu item is a list item.</td>
+</tr>
+<tr class="even">
+<td>DOM</td>
+<td>Represents the markup as elements you can inspect</td>
+<td><code>page</code> is the parsed menu.</td>
+</tr>
+<tr class="odd">
+<td>CSS selector</td>
+<td>Describes which elements to find</td>
+<td><code>.item-name</code> selects the dish name.</td>
+</tr>
+<tr class="even">
+<td>Element text</td>
+<td>Gives the text displayed inside an element</td>
+<td><code>price.textContent</code> returns <code>$4.98</code>.</td>
+</tr>
+<tr class="odd">
+<td>Data attribute</td>
+<td>Stores a value alongside the displayed text</td>
+<td><code>data-cents="498"</code> gives the price in whole cents.</td>
+</tr>
+<tr class="even">
+<td>Search scope</td>
+<td>Determines where a lookup starts</td>
+<td><code>row.querySelector(".price")</code> searches one menu
+item.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-real-life-application-in-class">2. Real-Life Application
+(In-Class)</h2>
+<h3 id="the-school-lunch-menu">The school lunch menu</h3>
+<p>You have five dollars for lunch at a fictional school café. You want
+a sandwich and enough change left over that your total is strictly under
+five dollars. The menu mixes sandwiches, sides and sold-out items. Which
+rows belong on your shortlist?</p>
+<table>
+<thead>
+<tr class="header">
+<th>Menu item</th>
+<th>Category</th>
+<th>Menu listing</th>
+<th>Include it?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cheddar Melt</td>
+<td>Sandwich</td>
+<td>$4.98</td>
+<td>Yes. Two cents under budget.</td>
+</tr>
+<tr class="even">
+<td>Grilled Cheese</td>
+<td>Sandwich</td>
+<td>Sold out</td>
+<td>Skip it. The sold-out row has no price.</td>
+</tr>
+<tr class="odd">
+<td>Fries</td>
+<td>Side</td>
+<td>$4.95</td>
+<td>Skip it. It's a side.</td>
+</tr>
+<tr class="even">
+<td>Veggie Stack</td>
+<td>Sandwich</td>
+<td>$5.00</td>
+<td>Skip it. Exactly five dollars leaves no change.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-tech-talk-in-class">3. Tech Talk (In-Class)</h2>
+<p><strong>Learning objective.</strong> Turn the menu into records that
+keep each item's name, category and price together.</p>
+<p><strong>Success criteria.</strong> Your scraper picks up a newly
+listed sandwich, handles a missing price and distinguishes $4.99 from
+$5.00.</p>
+<h3 id="from-a-page-request-to-html">From a page request to HTML</h3>
+<p>Web scraping turns information in a web page into data a program can
+use. A browser first requests a page and receives HTML. In each runner,
+<code>source</code> holds a saved copy of that response from the sample
+lunch menu. You can change a price and rerun the same test offline.</p>
+<p>On a site you maintain, this is how you could obtain that string from
+a menu page on the same origin:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">getMenuHTML</span>(path) {</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a>  <span class="kw">const</span> response <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(path)<span class="op">;</span></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>response<span class="op">.</span><span class="at">ok</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">"Menu request failed: "</span> <span class="op">+</span> response<span class="op">.</span><span class="at">status</span>)<span class="op">;</span></span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a>  <span class="cf">return</span> response<span class="op">.</span><span class="fu">text</span>()<span class="op">;</span></span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a>}</span></code></pre></div>
+<p>If the downloaded HTML contains only an empty menu, the site might
+load its items later with JavaScript. Inspect the response before
+choosing a selector. For another site's data, check its access rules and
+use its published data feed when available.</p>
+<h3 id="code-example-on-your-own">Code Example (On Your Own)</h3>
+<h4 id="read-one-menu-item">Read one menu item</h4>
+<div class="sourceCode" id="cb2"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">li</span><span class="ot"> class</span><span class="op">=</span><span class="st">"menu-item"</span><span class="ot"> data-category</span><span class="op">=</span><span class="st">"Sandwich"</span><span class="dt">&gt;</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">b</span><span class="ot"> class</span><span class="op">=</span><span class="st">"item-name"</span><span class="dt">&gt;</span>Cheddar Melt<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span></span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">"price"</span><span class="ot"> data-cents</span><span class="op">=</span><span class="st">"498"</span><span class="dt">&gt;</span>$4.98<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><code>new DOMParser().parseFromString(source, "text/html")</code>
+turns the menu into a document. On that document,
+<code>querySelector(".item-name")</code> finds the first dish name. Its
+<code>textContent</code> is Cheddar Melt. The price has a display value
+for the customer and a cents value for your program. Compare
+<code>Number(price.dataset.cents)</code> to 500.</p>
+<h3 id="keep-each-dish-with-its-price">Keep each dish with its
+price</h3>
+<p><code>page.querySelectorAll(".menu-item")</code> finds every menu
+row. Inside the loop, <code>row.querySelector(".price")</code> finds the
+price for just that dish. A missing element returns <code>null</code>.
+If you collect names and prices separately, the Grilled Cheese row can
+end up with the price of Fries.</p>
+<h3 id="popcorn-hack-1--find-the-first-menu-item-beginner">Popcorn Hack
+1 · Find the first menu item (Beginner)</h3>
+<p>Predict what the starter prints. Run it, then change the selector so
+the output reads <strong>Cheddar Melt</strong>. Rename the sandwich to
+<strong>Double Cheddar Melt</strong> in the HTML and rerun. Why does the
+same selector still work?</p>
+<label>Before running the first example, which text will the h2 selector return? What would you select to read the dish name instead?<textarea aria-label="Reflection"></textarea></label><section class="code-runner-container ui-runner-container"><label>Code runner<textarea>&lt;pre class="report"&gt;&lt;/pre&gt;
+&lt;script&gt;
+const source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Cheddar Melt&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;`;
+const page = new DOMParser().parseFromString(source, "text/html");
+const report = outputElement.querySelector(".report");
+
+report.textContent = page.querySelector("h2").textContent;
+&lt;/script&gt;</textarea></label><button class="ocs__btn accent" onclick="run(this)">Run code</button><div aria-live="polite" class="output"></div></section><h3 id="popcorn-hack-2--repair-a-repeated-dish-intermediate">Popcorn
+Hack 2 · Repair a repeated dish (Intermediate)</h3>
+<p>The starter prints Cheddar Melt three times. Run it and find the
+lookup that starts from the whole page. Make it start from the current
+row. Your output should list Cheddar Melt, Fries and Veggie Stack on
+separate lines. Add a fourth dish and verify that its own name
+appears.</p>
+<section class="code-runner-container ui-runner-container"><label>Code runner<textarea>&lt;pre class="report"&gt;&lt;/pre&gt;
+&lt;script&gt;
+const source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Cheddar Melt&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="menu-item" data-category="Side"&gt;&lt;b class="item-name"&gt;Fries&lt;/b&gt; &lt;span class="price" data-cents="495"&gt;$4.95&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Veggie Stack&lt;/b&gt; &lt;span class="price" data-cents="500"&gt;$5.00&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;`;
+const page = new DOMParser().parseFromString(source, "text/html");
+const report = outputElement.querySelector(".report");
+
+const names = [];
+for (const row of page.querySelectorAll(".menu-item")) {
+  const itemName = page.querySelector(".item-name");
+  names.push(itemName.textContent);
+}
+report.textContent = names.join("\n");
+&lt;/script&gt;</textarea></label><button class="ocs__btn accent" onclick="run(this)">Run code</button><div aria-live="polite" class="output"></div></section><h3 id="popcorn-hack-3--test-a-missing-price-and-a-cutoff-advanced">Popcorn
+Hack 3 · Test a missing price and a cutoff (Advanced)</h3>
+<p>Grilled Cheese is sold out and has no price element. The starter
+skips that row, but it includes one dish that costs exactly five
+dollars. Fix the comparison so it lists every dish
+<strong>under</strong> five dollars. Expect Cheddar Melt and Fries. Move
+Grilled Cheese to the top of the menu and test again.</p>
+<section class="code-runner-container ui-runner-container"><label>Code runner<textarea>&lt;pre class="report"&gt;&lt;/pre&gt;
+&lt;script&gt;
+const source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Cheddar Melt&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Grilled Cheese&lt;/b&gt; &lt;em&gt;Sold out&lt;/em&gt;&lt;/li&gt;
+  &lt;li class="menu-item" data-category="Side"&gt;&lt;b class="item-name"&gt;Fries&lt;/b&gt; &lt;span class="price" data-cents="495"&gt;$4.95&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Veggie Stack&lt;/b&gt; &lt;span class="price" data-cents="500"&gt;$5.00&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;`;
+const page = new DOMParser().parseFromString(source, "text/html");
+const report = outputElement.querySelector(".report");
+
+const matches = [];
+for (const row of page.querySelectorAll(".menu-item")) {
+  const price = row.querySelector(".price");
+  if (!price) continue;
+  if (Number(price.dataset.cents) &lt;= 500) {
+    matches.push(row.querySelector(".item-name").textContent);
+  }
+}
+report.textContent = matches.join(", ");
+&lt;/script&gt;</textarea></label><button class="ocs__btn accent" onclick="run(this)">Run code</button><div aria-live="polite" class="output"></div></section><h2 id="4-mcq-check-in-class">4. MCQ Check (In-Class)</h2>
+<p>Check your understanding before combining the three skills in the
+homework. These questions are ungraded practice.</p>
+<fieldset><legend>Grilled Cheese has no price. How can you keep the price of Fries from being assigned to it?</legend><button class="ocs__btn accent" data-mark="Try again." onclick="this.parentNode.lastChild.textContent=this.dataset.mark">Collect all prices and match them to menu names by position.</button><button class="ocs__btn accent" data-mark="Correct." onclick="this.parentNode.lastChild.textContent=this.dataset.mark">Look for the price inside each menu row and skip rows with no price.</button><button class="ocs__btn accent" data-mark="Try again." onclick="this.parentNode.lastChild.textContent=this.dataset.mark">Treat a missing price as zero.</button><output aria-live="polite"></output></fieldset><fieldset><legend>Which condition finds every priced item under five dollars?</legend><button class="ocs__btn accent" data-mark="Try again." onclick="this.parentNode.lastChild.textContent=this.dataset.mark">Number(price.dataset.cents) &lt;= 500</button><button class="ocs__btn accent" data-mark="Try again." onclick="this.parentNode.lastChild.textContent=this.dataset.mark">price.textContent === "$4.99"</button><button class="ocs__btn accent" data-mark="Correct." onclick="this.parentNode.lastChild.textContent=this.dataset.mark">Number(price.dataset.cents) &lt; 500</button><output aria-live="polite"></output></fieldset><fieldset><legend>The downloaded HTML contains an empty menu, but the live page shows dishes. What should you check first?</legend><button class="ocs__btn accent" data-mark="Correct." onclick="this.parentNode.lastChild.textContent=this.dataset.mark">Whether JavaScript loads the menu after the initial request.</button><button class="ocs__btn accent" data-mark="Try again." onclick="this.parentNode.lastChild.textContent=this.dataset.mark">Whether every dish is a sandwich.</button><button class="ocs__btn accent" data-mark="Try again." onclick="this.parentNode.lastChild.textContent=this.dataset.mark">Whether the displayed prices include a dollar sign.</button><output aria-live="polite"></output></fieldset><h2 id="5-homework-hacks-on-your-own">5. Homework Hacks (On Your
+Own)</h2>
+<h3 id="homework-hack--build-the-lunch-shortlist">Homework Hack · Build
+the lunch shortlist</h3>
+<p>Print one line per <strong>Sandwich</strong> priced under five
+dollars. Read its name and displayed price from the same row. If nothing
+matches, print <strong>No matches</strong>.</p>
+<ol type="1">
+<li>With the original menu, expect only
+<code>Cheddar Melt — $4.98</code>. Explain in a comment why Grilled
+Cheese, Fries and Veggie Stack are excluded.</li>
+<li>Add Tomato Toast as a sandwich priced at $4.99 (499 cents). Your
+shortlist should now include Cheddar Melt and Tomato Toast.</li>
+<li>Lower the cutoff to 495 cents. Expect <code>No matches</code>.
+Record all three outputs in comments and restore the 500-cent
+cutoff.</li>
+</ol>
+<section class="code-runner-container ui-runner-container"><label>Code runner<textarea>&lt;pre class="report"&gt;&lt;/pre&gt;
+&lt;script&gt;
+const source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Cheddar Melt&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Grilled Cheese&lt;/b&gt; &lt;em&gt;Sold out&lt;/em&gt;&lt;/li&gt;
+  &lt;li class="menu-item" data-category="Side"&gt;&lt;b class="item-name"&gt;Fries&lt;/b&gt; &lt;span class="price" data-cents="495"&gt;$4.95&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Veggie Stack&lt;/b&gt; &lt;span class="price" data-cents="500"&gt;$5.00&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;`;
+const page = new DOMParser().parseFromString(source, "text/html");
+const report = outputElement.querySelector(".report");
+
+const category = "Sandwich";
+const cutoffCents = 500;
+const results = page.querySelectorAll(".menu-item");
+report.textContent = "Rows to inspect: " + results.length;
+// Build your report here. You can read an item's category with row.dataset.category.
+&lt;/script&gt;</textarea></label><button class="ocs__btn accent" onclick="run(this)">Run code</button><div aria-live="polite" class="output"></div></section><h3 id="grading-plan-1-point-total">Grading Plan (1 Point Total)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Activity</th>
+<th style="text-align: right;">Points</th>
+<th>What earns the points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Popcorn Hack 1</td>
+<td style="text-align: right;">0.15</td>
+<td>Select the dish name. Show that changing the name in the HTML
+changes the output.</td>
+</tr>
+<tr class="even">
+<td>Popcorn Hack 2</td>
+<td style="text-align: right;">0.15</td>
+<td>Scope the lookup to each row and verify that adding a fourth menu
+item produces a fourth name.</td>
+</tr>
+<tr class="odd">
+<td>Popcorn Hack 3</td>
+<td style="text-align: right;">0.20</td>
+<td>Exclude the sold-out item and the dish at exactly five dollars.
+Confirm that moving the sold-out row leaves the matching dishes
+unchanged.</td>
+</tr>
+<tr class="even">
+<td>Homework Hack</td>
+<td style="text-align: right;">0.50</td>
+<td>Build the lunch shortlist (0.25), handle missing prices and empty
+results (0.15), and record the three test outputs with an explanation
+(0.10).</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>1.00</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>On the OCS page, add your testing notes as code comments. Save each
+of the four graded runners and choose <strong>Add to submission</strong>
+for each. Scroll to <strong>Submit Assignment</strong>, check that all
+four are selected and submit.</p>
+<h2 id="6-apply-it-to-your-project">6. Apply It to Your Project</h2>
+<p>Pick a page your project maintains that repeats the same kind of
+record. Identify the element that wraps one record, two fields you could
+extract, and one field that might be missing. Explain how you would test
+that the other records still line up.</p>
+<p>Trade scrapers with a partner. Have them change one row without
+telling you which one. Record their input, your prediction and the
+actual output. If your prediction was wrong, explain the difference and
+rerun the test after your edit.</p>
+<label>The café renames the item-name class to dish. Which line in your scraper breaks, and what is the smallest edit that fixes it?<textarea aria-label="Reflection"></textarea></label><h2 id="7-references">7. References</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString">MDN
+· Parse HTML with DOMParser</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelector">MDN
+· Find an element within a row with querySelector</a></li>
+</ul>
+</div>
+<!-- API addresses, Gist export and runner I/O for the submission form's classic scripts -->
+</article>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>function run(b){const box=b.parentNode,output=box.querySelector(".output");output.innerHTML=box.querySelector("textarea").value;try{for(const s of output.querySelectorAll("script"))new Function("outputElement",s.textContent)(output)}catch(e){output.textContent=e.message}}</script></body>
+</html>
