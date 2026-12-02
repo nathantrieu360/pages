@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/><!-- Begin Jekyll SEO tag v2.9.1 -->
-<title>Web Scraping a Lunch Menu</title>
+<title>Web Scraping an FOPL Book Sale Catalog</title>
 <meta content="Jekyll v3.9.5" name="generator"/>
 <meta content="Data Database Models" property="og:title"/>
 <meta content="en_US" property="og:locale"/>
@@ -42,7 +42,7 @@
 </a><nav class="site-nav">
 <input class="nav-trigger" id="nav-trigger" type="checkbox"/>
 <label for="nav-trigger">
-<span class="menu-icon">
+<span class="catalog-icon">
 <svg height="15px" viewbox="0 0 18 15" width="18px">
 <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"></path>
 </svg>
@@ -198,7 +198,7 @@
      maintaining two hardcoded copies. */
 </style>
 <article class="post h-entry" itemscope="" itemtype="http://schema.org/BlogPosting">
-<header class="post-header">Categories: <a class="category-tags-link">JavaScript</a> <a class="category-tags-link">Web-Scraping</a><p class="post-meta">Dec 1, 2026 · Nathan Trieu</p><h3>Web Scraping a Lunch Menu</h3><p class="page-description">Scrape a lunch menu with JavaScript to find sandwiches under five dollars.</p></header>
+<header class="post-header">Categories: <a class="category-tags-link">JavaScript</a> <a class="category-tags-link">Web-Scraping</a><p class="post-meta">Dec 1, 2026 · Nathan Trieu</p><h3>Web Scraping an FOPL Book Sale Catalog</h3><p class="page-description">Use JavaScript to find available mystery books under five dollars in a sample FOPL book sale catalog.</p></header>
 <div class="post-content e-content" itemprop="articleBody"><h2 id="1-reference-guide-on-your-own">1. Reference Guide (On Your
 Own)</h2>
 <table>
@@ -206,24 +206,24 @@ Own)</h2>
 <tr class="header">
 <th>Term</th>
 <th>What it does</th>
-<th>Example from the lunch menu</th>
+<th>Example from the book sale catalog</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>HTML source</td>
 <td>Holds the markup returned by a page</td>
-<td>Each menu item is a list item.</td>
+<td>Each book listing is a list item.</td>
 </tr>
 <tr class="even">
 <td>DOM</td>
 <td>Represents the markup as elements you can inspect</td>
-<td><code>page</code> is the parsed menu.</td>
+<td><code>page</code> is the parsed catalog.</td>
 </tr>
 <tr class="odd">
 <td>CSS selector</td>
 <td>Describes which elements to find</td>
-<td><code>.item-name</code> selects the dish name.</td>
+<td><code>.book-title</code> selects the book title.</td>
 </tr>
 <tr class="even">
 <td>Element text</td>
@@ -238,105 +238,99 @@ Own)</h2>
 <tr class="even">
 <td>Search scope</td>
 <td>Determines where a lookup starts</td>
-<td><code>row.querySelector(".price")</code> searches one menu
-item.</td>
+<td><code>row.querySelector(".price")</code> searches one book listing.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="2-real-life-application-in-class">2. Real-Life Application
 (In-Class)</h2>
-<h3 id="the-school-lunch-menu">The school lunch menu</h3>
-<p>You have five dollars for lunch at a fictional school café. You want
-a sandwich and enough change left over that your total is strictly under
-five dollars. The menu mixes sandwiches, sides and sold-out items. Which
-rows belong on your shortlist?</p>
+<h3 id="the-school-fopl-catalog">Helping a reader at an FOPL book sale</h3>
+<p>Imagine volunteering at a Friends of the Poway Library (FOPL) book sale. A reader asks which mysteries they can buy for less than five dollars. The practice catalog below uses fictional listings and prices. Which titles would you recommend?</p>
 <table>
 <thead>
 <tr class="header">
-<th>Menu item</th>
+<th>Book title</th>
 <th>Category</th>
-<th>Menu listing</th>
+<th>Sale listing</th>
 <th>Include it?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Cheddar Melt</td>
-<td>Sandwich</td>
+<td>The Missing Key</td>
+<td>Mystery</td>
 <td>$4.98</td>
 <td>Yes. Two cents under budget.</td>
 </tr>
 <tr class="even">
-<td>Grilled Cheese</td>
-<td>Sandwich</td>
+<td>The Silent Clock</td>
+<td>Mystery</td>
 <td>Sold out</td>
 <td>Skip it. The sold-out row has no price.</td>
 </tr>
 <tr class="odd">
-<td>Fries</td>
-<td>Side</td>
+<td>Coastal Trails</td>
+<td>Travel</td>
 <td>$4.95</td>
-<td>Skip it. It's a side.</td>
+<td>Skip it. It's a travel guide.</td>
 </tr>
 <tr class="even">
-<td>Veggie Stack</td>
-<td>Sandwich</td>
+<td>The Locked Room</td>
+<td>Mystery</td>
 <td>$5.00</td>
 <td>Skip it. Exactly five dollars leaves no change.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="3-tech-talk-in-class">3. Tech Talk (In-Class)</h2>
-<p><strong>Learning objective.</strong> Turn the menu into records that
-keep each item's name, category and price together.</p>
-<p><strong>Success criteria.</strong> Your scraper picks up a newly
-listed sandwich, handles a missing price and distinguishes $4.99 from
+<p><strong>Learning objective.</strong> Turn the catalog into records that
+keep each item's title, genre and price together.</p>
+<p><strong>Success criteria.</strong> Your scraper picks up a newly listed mystery, handles a missing price and distinguishes $4.99 from
 $5.00.</p>
 <h3 id="from-a-page-request-to-html">From a page request to HTML</h3>
 <p>Web scraping turns information in a web page into data a program can
 use. A browser first requests a page and receives HTML. In each runner,
 <code>source</code> holds a saved copy of that response from the sample
-lunch menu. You can change a price and rerun the same test offline.</p>
+book sale catalog. You can change a price and rerun the same test offline.</p>
 <p>On a site you maintain, this is how you could obtain that string from
-a menu page on the same origin:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">getMenuHTML</span>(path) {</span>
+a catalog page on the same origin:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">getCatalogHTML</span>(path) {</span>
 <span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a>  <span class="kw">const</span> response <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(path)<span class="op">;</span></span>
-<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>response<span class="op">.</span><span class="at">ok</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">"Menu request failed: "</span> <span class="op">+</span> response<span class="op">.</span><span class="at">status</span>)<span class="op">;</span></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>response<span class="op">.</span><span class="at">ok</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">"Catalog request failed: "</span> <span class="op">+</span> response<span class="op">.</span><span class="at">status</span>)<span class="op">;</span></span>
 <span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a>  <span class="cf">return</span> response<span class="op">.</span><span class="fu">text</span>()<span class="op">;</span></span>
 <span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a>}</span></code></pre></div>
-<p>If the downloaded HTML contains only an empty menu, the site might
+<p>If the downloaded HTML contains only an empty catalog, the site might
 load its items later with JavaScript. Inspect the response before
 choosing a selector. For another site's data, check its access rules and
 use its published data feed when available.</p>
 <h3 id="code-example-on-your-own">Code Example (On Your Own)</h3>
-<h4 id="read-one-menu-item">Read one menu item</h4>
-<div class="sourceCode" id="cb2"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">li</span><span class="ot"> class</span><span class="op">=</span><span class="st">"menu-item"</span><span class="ot"> data-category</span><span class="op">=</span><span class="st">"Sandwich"</span><span class="dt">&gt;</span></span>
-<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">b</span><span class="ot"> class</span><span class="op">=</span><span class="st">"item-name"</span><span class="dt">&gt;</span>Cheddar Melt<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span></span>
+<h4 id="read-one-book-listing">Read one book listing</h4>
+<div class="sourceCode" id="cb2"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">li</span><span class="ot"> class</span><span class="op">=</span><span class="st">"book-listing"</span><span class="ot"> data-genre</span><span class="op">=</span><span class="st">"Mystery"</span><span class="dt">&gt;</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">b</span><span class="ot"> class</span><span class="op">=</span><span class="st">"book-title"</span><span class="dt">&gt;</span>The Missing Key<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span></span>
 <span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">"price"</span><span class="ot"> data-cents</span><span class="op">=</span><span class="st">"498"</span><span class="dt">&gt;</span>$4.98<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span>
 <span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span></code></pre></div>
 <p><code>new DOMParser().parseFromString(source, "text/html")</code>
-turns the menu into a document. On that document,
-<code>querySelector(".item-name")</code> finds the first dish name. Its
-<code>textContent</code> is Cheddar Melt. The price has a display value
-for the customer and a cents value for your program. Compare
+turns the catalog into a document. On that document,
+<code>querySelector(".book-title")</code> finds the first book title. Its
+<code>textContent</code> is The Missing Key. The price has a display value
+for the reader and a cents value for your program. Compare
 <code>Number(price.dataset.cents)</code> to 500.</p>
-<h3 id="keep-each-dish-with-its-price">Keep each dish with its
+<h3 id="keep-each-book-with-its-price">Keep each book with its
 price</h3>
-<p><code>page.querySelectorAll(".menu-item")</code> finds every menu
-row. Inside the loop, <code>row.querySelector(".price")</code> finds the
-price for just that dish. A missing element returns <code>null</code>.
-If you collect names and prices separately, the Grilled Cheese row can
-end up with the price of Fries.</p>
-<h3 id="popcorn-hack-1--find-the-first-menu-item-beginner">Popcorn Hack
-1 · Find the first menu item (Beginner)</h3>
+<p><code>page.querySelectorAll(".book-listing")</code> finds every catalog row. Inside the loop, <code>row.querySelector(".price")</code> finds the
+price for just that book. A missing element returns <code>null</code>.
+If you collect names and prices separately, the The Silent Clock row can
+end up with the price of Coastal Trails.</p>
+<h3 id="popcorn-hack-1--find-the-first-book-listing-beginner">Popcorn Hack
+1 · Find the first book listing (Beginner)</h3>
 <p>Predict what the starter prints. Run it, then change the selector so
-the output reads <strong>Cheddar Melt</strong>. Rename the sandwich to
-<strong>Double Cheddar Melt</strong> in the HTML and rerun. Why does the
+the output reads <strong>The Missing Key</strong>. Rename the book to
+<strong>The Second Key</strong> in the HTML and rerun. Why does the
 same selector still work?</p>
-<div class="code-runner-container reflection-runner-container" data-bundled="false" data-runner-id="lunch-reflection-0" data-runner-kind="reflection" data-storage-key="lunch-reflection-0" id="runner-lunch-reflection-0">
+<div class="code-runner-container reflection-runner-container" data-bundled="false" data-runner-id="fopl-reflection-0" data-runner-kind="reflection" data-storage-key="fopl-reflection-0" id="runner-fopl-reflection-0">
 <div class="challenge-box">
 <h3>Reflection #1</h3>
-<p>Before running the first example, which text will the h2 selector return? What would you select to read the dish name instead?</p>
+<p>Before running the first example, which text will the h2 selector return? What would you select to read the book title instead?</p>
 </div>
 <div class="editor-container">
 <div class="control-panel">
@@ -351,11 +345,11 @@ same selector still work?</p>
 <span aria-live="polite" class="status-text" role="status"></span>
 </div>
 </div>
-</div><div class="code-runner-container ui-runner-container" data-default-code='"&lt;pre class=\"report\"&gt;&lt;/pre&gt;\n&lt;script&gt;\nconst source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;\n&lt;ol&gt;\n  &lt;li class=\"menu-item\" data-category=\"Sandwich\"&gt;&lt;b class=\"item-name\"&gt;Cheddar Melt&lt;/b&gt; &lt;span class=\"price\" data-cents=\"498\"&gt;$4.98&lt;/span&gt;&lt;/li&gt;\n&lt;/ol&gt;`;\nconst page = new DOMParser().parseFromString(source, \"text/html\");\nconst report = outputElement.querySelector(\".report\");\n\nreport.textContent = page.querySelector(\"h2\").textContent;\n&lt;/script&gt;"' data-storage-key="lunch-preview-0" id="lunch-0"><div class="challenge-box"><h3>HTML Runner Challenge</h3><p>Find the first menu item</p></div><details><summary>View IPYNB Source</summary><pre><code>&lt;pre class="report"&gt;&lt;/pre&gt;
+</div><div class="code-runner-container ui-runner-container" data-default-code='"&lt;pre class=\"report\"&gt;&lt;/pre&gt;\n&lt;script&gt;\nconst source = `&lt;h2&gt;FOPL book sale catalog&lt;/h2&gt;\n&lt;ol&gt;\n  &lt;li class=\"book-listing\" data-genre=\"Mystery\"&gt;&lt;b class=\"book-title\"&gt;The Missing Key&lt;/b&gt; &lt;span class=\"price\" data-cents=\"498\"&gt;$4.98&lt;/span&gt;&lt;/li&gt;\n&lt;/ol&gt;`;\nconst page = new DOMParser().parseFromString(source, \"text/html\");\nconst report = outputElement.querySelector(\".report\");\n\nreport.textContent = page.querySelector(\"h2\").textContent;\n&lt;/script&gt;"' data-storage-key="fopl-preview-0" id="fopl-0"><div class="challenge-box"><h3>HTML Runner Challenge</h3><p>Find the first book listing</p></div><details><summary>View IPYNB Source</summary><pre><code>&lt;pre class="report"&gt;&lt;/pre&gt;
 &lt;script&gt;
-const source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;
+const source = `&lt;h2&gt;FOPL book sale catalog&lt;/h2&gt;
 &lt;ol&gt;
-  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Cheddar Melt&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Mystery"&gt;&lt;b class="book-title"&gt;The Missing Key&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
 &lt;/ol&gt;`;
 const page = new DOMParser().parseFromString(source, "text/html");
 const report = outputElement.querySelector(".report");
@@ -384,28 +378,28 @@ report.textContent = page.querySelector("h2").textContent;
 </div>
 <div class="ui-output" id="html-output-0"></div>
 </div>
-</div><h3 id="popcorn-hack-2--repair-a-repeated-dish-intermediate">Popcorn
-Hack 2 · Repair a repeated dish (Intermediate)</h3>
-<p>The starter prints Cheddar Melt three times. Run it and find the
+</div><h3 id="popcorn-hack-2--repair-a-repeated-book-intermediate">Popcorn
+Hack 2 · Repair a repeated book (Intermediate)</h3>
+<p>The starter prints The Missing Key three times. Run it and find the
 lookup that starts from the whole page. Make it start from the current
-row. Your output should list Cheddar Melt, Fries and Veggie Stack on
-separate lines. Add a fourth dish and verify that its own name
+row. Your output should list The Missing Key, Coastal Trails and The Locked Room on
+separate lines. Add a fourth book and verify that its own name
 appears.</p>
-<div class="code-runner-container ui-runner-container" data-default-code='"&lt;pre class=\"report\"&gt;&lt;/pre&gt;\n&lt;script&gt;\nconst source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;\n&lt;ol&gt;\n  &lt;li class=\"menu-item\" data-category=\"Sandwich\"&gt;&lt;b class=\"item-name\"&gt;Cheddar Melt&lt;/b&gt; &lt;span class=\"price\" data-cents=\"498\"&gt;$4.98&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\"menu-item\" data-category=\"Side\"&gt;&lt;b class=\"item-name\"&gt;Fries&lt;/b&gt; &lt;span class=\"price\" data-cents=\"495\"&gt;$4.95&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\"menu-item\" data-category=\"Sandwich\"&gt;&lt;b class=\"item-name\"&gt;Veggie Stack&lt;/b&gt; &lt;span class=\"price\" data-cents=\"500\"&gt;$5.00&lt;/span&gt;&lt;/li&gt;\n&lt;/ol&gt;`;\nconst page = new DOMParser().parseFromString(source, \"text/html\");\nconst report = outputElement.querySelector(\".report\");\n\nconst names = [];\nfor (const row of page.querySelectorAll(\".menu-item\")) {\n  const itemName = page.querySelector(\".item-name\");\n  names.push(itemName.textContent);\n}\nreport.textContent = names.join(\"\\n\");\n&lt;/script&gt;"' data-storage-key="lunch-preview-1" id="lunch-1"><div class="challenge-box"><h3>HTML Runner Challenge</h3><p>Repair the repeated name</p></div><details><summary>View IPYNB Source</summary><pre><code>&lt;pre class="report"&gt;&lt;/pre&gt;
+<div class="code-runner-container ui-runner-container" data-default-code='"&lt;pre class=\"report\"&gt;&lt;/pre&gt;\n&lt;script&gt;\nconst source = `&lt;h2&gt;FOPL book sale catalog&lt;/h2&gt;\n&lt;ol&gt;\n  &lt;li class=\"book-listing\" data-genre=\"Mystery\"&gt;&lt;b class=\"book-title\"&gt;The Missing Key&lt;/b&gt; &lt;span class=\"price\" data-cents=\"498\"&gt;$4.98&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\"book-listing\" data-genre=\"Travel\"&gt;&lt;b class=\"book-title\"&gt;Coastal Trails&lt;/b&gt; &lt;span class=\"price\" data-cents=\"495\"&gt;$4.95&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\"book-listing\" data-genre=\"Mystery\"&gt;&lt;b class=\"book-title\"&gt;The Locked Room&lt;/b&gt; &lt;span class=\"price\" data-cents=\"500\"&gt;$5.00&lt;/span&gt;&lt;/li&gt;\n&lt;/ol&gt;`;\nconst page = new DOMParser().parseFromString(source, \"text/html\");\nconst report = outputElement.querySelector(\".report\");\n\nconst names = [];\nfor (const row of page.querySelectorAll(\".book-listing\")) {\n  const bookTitle = page.querySelector(\".book-title\");\n  names.push(bookTitle.textContent);\n}\nreport.textContent = names.join(\"\\n\");\n&lt;/script&gt;"' data-storage-key="fopl-preview-1" id="fopl-1"><div class="challenge-box"><h3>HTML Runner Challenge</h3><p>Repair the repeated name</p></div><details><summary>View IPYNB Source</summary><pre><code>&lt;pre class="report"&gt;&lt;/pre&gt;
 &lt;script&gt;
-const source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;
+const source = `&lt;h2&gt;FOPL book sale catalog&lt;/h2&gt;
 &lt;ol&gt;
-  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Cheddar Melt&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
-  &lt;li class="menu-item" data-category="Side"&gt;&lt;b class="item-name"&gt;Fries&lt;/b&gt; &lt;span class="price" data-cents="495"&gt;$4.95&lt;/span&gt;&lt;/li&gt;
-  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Veggie Stack&lt;/b&gt; &lt;span class="price" data-cents="500"&gt;$5.00&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Mystery"&gt;&lt;b class="book-title"&gt;The Missing Key&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Travel"&gt;&lt;b class="book-title"&gt;Coastal Trails&lt;/b&gt; &lt;span class="price" data-cents="495"&gt;$4.95&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Mystery"&gt;&lt;b class="book-title"&gt;The Locked Room&lt;/b&gt; &lt;span class="price" data-cents="500"&gt;$5.00&lt;/span&gt;&lt;/li&gt;
 &lt;/ol&gt;`;
 const page = new DOMParser().parseFromString(source, "text/html");
 const report = outputElement.querySelector(".report");
 
 const names = [];
-for (const row of page.querySelectorAll(".menu-item")) {
-  const itemName = page.querySelector(".item-name");
-  names.push(itemName.textContent);
+for (const row of page.querySelectorAll(".book-listing")) {
+  const bookTitle = page.querySelector(".book-title");
+  names.push(bookTitle.textContent);
 }
 report.textContent = names.join("\n");
 &lt;/script&gt;</code></pre></details><div class="editor-container">
@@ -433,29 +427,29 @@ report.textContent = names.join("\n");
 </div>
 </div><h3 id="popcorn-hack-3--test-a-missing-price-and-a-cutoff-advanced">Popcorn
 Hack 3 · Test a missing price and a cutoff (Advanced)</h3>
-<p>Grilled Cheese is sold out and has no price element. The starter
-skips that row, but it includes one dish that costs exactly five
-dollars. Fix the comparison so it lists every dish
-<strong>under</strong> five dollars. Expect Cheddar Melt and Fries. Move
-Grilled Cheese to the top of the menu and test again.</p>
-<div class="code-runner-container ui-runner-container" data-default-code='"&lt;pre class=\"report\"&gt;&lt;/pre&gt;\n&lt;script&gt;\nconst source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;\n&lt;ol&gt;\n  &lt;li class=\"menu-item\" data-category=\"Sandwich\"&gt;&lt;b class=\"item-name\"&gt;Cheddar Melt&lt;/b&gt; &lt;span class=\"price\" data-cents=\"498\"&gt;$4.98&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\"menu-item\" data-category=\"Sandwich\"&gt;&lt;b class=\"item-name\"&gt;Grilled Cheese&lt;/b&gt; &lt;em&gt;Sold out&lt;/em&gt;&lt;/li&gt;\n  &lt;li class=\"menu-item\" data-category=\"Side\"&gt;&lt;b class=\"item-name\"&gt;Fries&lt;/b&gt; &lt;span class=\"price\" data-cents=\"495\"&gt;$4.95&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\"menu-item\" data-category=\"Sandwich\"&gt;&lt;b class=\"item-name\"&gt;Veggie Stack&lt;/b&gt; &lt;span class=\"price\" data-cents=\"500\"&gt;$5.00&lt;/span&gt;&lt;/li&gt;\n&lt;/ol&gt;`;\nconst page = new DOMParser().parseFromString(source, \"text/html\");\nconst report = outputElement.querySelector(\".report\");\n\nconst matches = [];\nfor (const row of page.querySelectorAll(\".menu-item\")) {\n  const price = row.querySelector(\".price\");\n  if (!price) continue;\n  if (Number(price.dataset.cents) &lt;= 500) {\n    matches.push(row.querySelector(\".item-name\").textContent);\n  }\n}\nreport.textContent = matches.join(\", \");\n&lt;/script&gt;"' data-storage-key="lunch-preview-2" id="lunch-2"><div class="challenge-box"><h3>HTML Runner Challenge</h3><p>Test the five-dollar cutoff</p></div><details><summary>View IPYNB Source</summary><pre><code>&lt;pre class="report"&gt;&lt;/pre&gt;
+<p>The Silent Clock is sold out and has no price element. The starter
+skips that row, but it includes one book that costs exactly five
+dollars. Fix the comparison so it lists every book
+<strong>under</strong> five dollars. Expect The Missing Key and Coastal Trails. Move
+The Silent Clock to the top of the catalog and test again.</p>
+<div class="code-runner-container ui-runner-container" data-default-code='"&lt;pre class=\"report\"&gt;&lt;/pre&gt;\n&lt;script&gt;\nconst source = `&lt;h2&gt;FOPL book sale catalog&lt;/h2&gt;\n&lt;ol&gt;\n  &lt;li class=\"book-listing\" data-genre=\"Mystery\"&gt;&lt;b class=\"book-title\"&gt;The Missing Key&lt;/b&gt; &lt;span class=\"price\" data-cents=\"498\"&gt;$4.98&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\"book-listing\" data-genre=\"Mystery\"&gt;&lt;b class=\"book-title\"&gt;The Silent Clock&lt;/b&gt; &lt;em&gt;Sold out&lt;/em&gt;&lt;/li&gt;\n  &lt;li class=\"book-listing\" data-genre=\"Travel\"&gt;&lt;b class=\"book-title\"&gt;Coastal Trails&lt;/b&gt; &lt;span class=\"price\" data-cents=\"495\"&gt;$4.95&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\"book-listing\" data-genre=\"Mystery\"&gt;&lt;b class=\"book-title\"&gt;The Locked Room&lt;/b&gt; &lt;span class=\"price\" data-cents=\"500\"&gt;$5.00&lt;/span&gt;&lt;/li&gt;\n&lt;/ol&gt;`;\nconst page = new DOMParser().parseFromString(source, \"text/html\");\nconst report = outputElement.querySelector(\".report\");\n\nconst matches = [];\nfor (const row of page.querySelectorAll(\".book-listing\")) {\n  const price = row.querySelector(\".price\");\n  if (!price) continue;\n  if (Number(price.dataset.cents) &lt;= 500) {\n    matches.push(row.querySelector(\".book-title\").textContent);\n  }\n}\nreport.textContent = matches.join(\", \");\n&lt;/script&gt;"' data-storage-key="fopl-preview-2" id="fopl-2"><div class="challenge-box"><h3>HTML Runner Challenge</h3><p>Test the five-dollar cutoff</p></div><details><summary>View IPYNB Source</summary><pre><code>&lt;pre class="report"&gt;&lt;/pre&gt;
 &lt;script&gt;
-const source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;
+const source = `&lt;h2&gt;FOPL book sale catalog&lt;/h2&gt;
 &lt;ol&gt;
-  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Cheddar Melt&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
-  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Grilled Cheese&lt;/b&gt; &lt;em&gt;Sold out&lt;/em&gt;&lt;/li&gt;
-  &lt;li class="menu-item" data-category="Side"&gt;&lt;b class="item-name"&gt;Fries&lt;/b&gt; &lt;span class="price" data-cents="495"&gt;$4.95&lt;/span&gt;&lt;/li&gt;
-  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Veggie Stack&lt;/b&gt; &lt;span class="price" data-cents="500"&gt;$5.00&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Mystery"&gt;&lt;b class="book-title"&gt;The Missing Key&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Mystery"&gt;&lt;b class="book-title"&gt;The Silent Clock&lt;/b&gt; &lt;em&gt;Sold out&lt;/em&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Travel"&gt;&lt;b class="book-title"&gt;Coastal Trails&lt;/b&gt; &lt;span class="price" data-cents="495"&gt;$4.95&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Mystery"&gt;&lt;b class="book-title"&gt;The Locked Room&lt;/b&gt; &lt;span class="price" data-cents="500"&gt;$5.00&lt;/span&gt;&lt;/li&gt;
 &lt;/ol&gt;`;
 const page = new DOMParser().parseFromString(source, "text/html");
 const report = outputElement.querySelector(".report");
 
 const matches = [];
-for (const row of page.querySelectorAll(".menu-item")) {
+for (const row of page.querySelectorAll(".book-listing")) {
   const price = row.querySelector(".price");
   if (!price) continue;
   if (Number(price.dataset.cents) &lt;= 500) {
-    matches.push(row.querySelector(".item-name").textContent);
+    matches.push(row.querySelector(".book-title").textContent);
   }
 }
 report.textContent = matches.join(", ");
@@ -485,40 +479,39 @@ report.textContent = matches.join(", ");
 </div><h2 id="4-mcq-check-in-class">4. MCQ Check (In-Class)</h2>
 <p>Check your understanding before combining the three skills in the
 homework. These questions are ungraded practice.</p>
-<div class="code-runner-container mcq-runner-container" data-storage-key="lunch-preview-quiz" id="lunch-quiz"><div class="challenge-box"><h3>Web Scraping Check</h3></div><section class="ocs__dnd" data-mcq-root=""></section></div><h2 id="5-homework-hacks-on-your-own">5. Homework Hacks (On Your
+<div class="code-runner-container mcq-runner-container" data-storage-key="fopl-preview-quiz" id="fopl-quiz"><div class="challenge-box"><h3>Web Scraping Check</h3></div><section class="ocs__dnd" data-mcq-root=""></section></div><h2 id="5-homework-hacks-on-your-own">5. Homework Hacks (On Your
 Own)</h2>
-<h3 id="homework-hack--build-the-lunch-shortlist">Homework Hack · Build
-the lunch shortlist</h3>
-<p>Print one line per <strong>Sandwich</strong> priced under five
-dollars. Read its name and displayed price from the same row. If nothing
+<h3 id="homework-hack--build-the-fopl-shortlist">Homework Hack · Build
+the book shortlist</h3>
+<p>Print one line per <strong>Mystery</strong> priced under five
+dollars. Read its title and displayed price from the same row. If nothing
 matches, print <strong>No matches</strong>.</p>
 <ol type="1">
-<li>With the original menu, expect only
-<code>Cheddar Melt — $4.98</code>. Explain in a comment why Grilled
-Cheese, Fries and Veggie Stack are excluded.</li>
-<li>Add Tomato Toast as a sandwich priced at $4.99 (499 cents). Your
-shortlist should now include Cheddar Melt and Tomato Toast.</li>
+<li>With the original catalog, expect only
+<code>The Missing Key — $4.98</code>. Explain in a comment why The Silent Clock, Coastal Trails and The Locked Room are excluded.</li>
+<li>Add The Last Clue as a mystery book priced at $4.99 (499 cents). Your
+shortlist should now include The Missing Key and The Last Clue.</li>
 <li>Lower the cutoff to 495 cents. Expect <code>No matches</code>.
 Record all three outputs in comments and restore the 500-cent
 cutoff.</li>
 </ol>
-<div class="code-runner-container ui-runner-container" data-default-code="&quot;&lt;pre class=\&quot;report\&quot;&gt;&lt;/pre&gt;\n&lt;script&gt;\nconst source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;\n&lt;ol&gt;\n  &lt;li class=\&quot;menu-item\&quot; data-category=\&quot;Sandwich\&quot;&gt;&lt;b class=\&quot;item-name\&quot;&gt;Cheddar Melt&lt;/b&gt; &lt;span class=\&quot;price\&quot; data-cents=\&quot;498\&quot;&gt;$4.98&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\&quot;menu-item\&quot; data-category=\&quot;Sandwich\&quot;&gt;&lt;b class=\&quot;item-name\&quot;&gt;Grilled Cheese&lt;/b&gt; &lt;em&gt;Sold out&lt;/em&gt;&lt;/li&gt;\n  &lt;li class=\&quot;menu-item\&quot; data-category=\&quot;Side\&quot;&gt;&lt;b class=\&quot;item-name\&quot;&gt;Fries&lt;/b&gt; &lt;span class=\&quot;price\&quot; data-cents=\&quot;495\&quot;&gt;$4.95&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\&quot;menu-item\&quot; data-category=\&quot;Sandwich\&quot;&gt;&lt;b class=\&quot;item-name\&quot;&gt;Veggie Stack&lt;/b&gt; &lt;span class=\&quot;price\&quot; data-cents=\&quot;500\&quot;&gt;$5.00&lt;/span&gt;&lt;/li&gt;\n&lt;/ol&gt;`;\nconst page = new DOMParser().parseFromString(source, \&quot;text/html\&quot;);\nconst report = outputElement.querySelector(\&quot;.report\&quot;);\n\nconst category = \&quot;Sandwich\&quot;;\nconst cutoffCents = 500;\nconst results = page.querySelectorAll(\&quot;.menu-item\&quot;);\nreport.textContent = \&quot;Rows to inspect: \&quot; + results.length;\n// Build your report here. You can read an item's category with row.dataset.category.\n&lt;/script&gt;&quot;" data-storage-key="lunch-preview-3" id="lunch-3"><div class="challenge-box"><h3>HTML Runner Challenge</h3><p>Build the lunch shortlist</p></div><details><summary>View IPYNB Source</summary><pre><code>&lt;pre class="report"&gt;&lt;/pre&gt;
+<div class="code-runner-container ui-runner-container" data-default-code="&quot;&lt;pre class=\&quot;report\&quot;&gt;&lt;/pre&gt;\n&lt;script&gt;\nconst source = `&lt;h2&gt;FOPL book sale catalog&lt;/h2&gt;\n&lt;ol&gt;\n  &lt;li class=\&quot;book-listing\&quot; data-genre=\&quot;Mystery\&quot;&gt;&lt;b class=\&quot;book-title\&quot;&gt;The Missing Key&lt;/b&gt; &lt;span class=\&quot;price\&quot; data-cents=\&quot;498\&quot;&gt;$4.98&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\&quot;book-listing\&quot; data-genre=\&quot;Mystery\&quot;&gt;&lt;b class=\&quot;book-title\&quot;&gt;The Silent Clock&lt;/b&gt; &lt;em&gt;Sold out&lt;/em&gt;&lt;/li&gt;\n  &lt;li class=\&quot;book-listing\&quot; data-genre=\&quot;Travel\&quot;&gt;&lt;b class=\&quot;book-title\&quot;&gt;Coastal Trails&lt;/b&gt; &lt;span class=\&quot;price\&quot; data-cents=\&quot;495\&quot;&gt;$4.95&lt;/span&gt;&lt;/li&gt;\n  &lt;li class=\&quot;book-listing\&quot; data-genre=\&quot;Mystery\&quot;&gt;&lt;b class=\&quot;book-title\&quot;&gt;The Locked Room&lt;/b&gt; &lt;span class=\&quot;price\&quot; data-cents=\&quot;500\&quot;&gt;$5.00&lt;/span&gt;&lt;/li&gt;\n&lt;/ol&gt;`;\nconst page = new DOMParser().parseFromString(source, \&quot;text/html\&quot;);\nconst report = outputElement.querySelector(\&quot;.report\&quot;);\n\nconst genre = \&quot;Mystery\&quot;;\nconst cutoffCents = 500;\nconst results = page.querySelectorAll(\&quot;.book-listing\&quot;);\nreport.textContent = \&quot;Rows to inspect: \&quot; + results.length;\n// Build your report here. You can read a book’s genre with row.dataset.genre.\n&lt;/script&gt;&quot;" data-storage-key="fopl-preview-3" id="fopl-3"><div class="challenge-box"><h3>HTML Runner Challenge</h3><p>Build the book shortlist</p></div><details><summary>View IPYNB Source</summary><pre><code>&lt;pre class="report"&gt;&lt;/pre&gt;
 &lt;script&gt;
-const source = `&lt;h2&gt;School lunch menu&lt;/h2&gt;
+const source = `&lt;h2&gt;FOPL book sale catalog&lt;/h2&gt;
 &lt;ol&gt;
-  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Cheddar Melt&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
-  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Grilled Cheese&lt;/b&gt; &lt;em&gt;Sold out&lt;/em&gt;&lt;/li&gt;
-  &lt;li class="menu-item" data-category="Side"&gt;&lt;b class="item-name"&gt;Fries&lt;/b&gt; &lt;span class="price" data-cents="495"&gt;$4.95&lt;/span&gt;&lt;/li&gt;
-  &lt;li class="menu-item" data-category="Sandwich"&gt;&lt;b class="item-name"&gt;Veggie Stack&lt;/b&gt; &lt;span class="price" data-cents="500"&gt;$5.00&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Mystery"&gt;&lt;b class="book-title"&gt;The Missing Key&lt;/b&gt; &lt;span class="price" data-cents="498"&gt;$4.98&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Mystery"&gt;&lt;b class="book-title"&gt;The Silent Clock&lt;/b&gt; &lt;em&gt;Sold out&lt;/em&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Travel"&gt;&lt;b class="book-title"&gt;Coastal Trails&lt;/b&gt; &lt;span class="price" data-cents="495"&gt;$4.95&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="book-listing" data-genre="Mystery"&gt;&lt;b class="book-title"&gt;The Locked Room&lt;/b&gt; &lt;span class="price" data-cents="500"&gt;$5.00&lt;/span&gt;&lt;/li&gt;
 &lt;/ol&gt;`;
 const page = new DOMParser().parseFromString(source, "text/html");
 const report = outputElement.querySelector(".report");
 
-const category = "Sandwich";
+const genre = "Mystery";
 const cutoffCents = 500;
-const results = page.querySelectorAll(".menu-item");
+const results = page.querySelectorAll(".book-listing");
 report.textContent = "Rows to inspect: " + results.length;
-// Build your report here. You can read an item's category with row.dataset.category.
+// Build your report here. You can read a book’s genre with row.dataset.genre.
 &lt;/script&gt;</code></pre></details><div class="editor-container">
 <div class="control-panel">
 <button aria-label="Run" class="ocs__btn utility run" data-hook="run" title="Run" type="button"></button>
@@ -555,26 +548,25 @@ report.textContent = "Rows to inspect: " + results.length;
 <tr class="odd">
 <td>Popcorn Hack 1</td>
 <td style="text-align: right;">0.15</td>
-<td>Select the dish name. Show that changing the name in the HTML
+<td>Select the book title. Show that changing the name in the HTML
 changes the output.</td>
 </tr>
 <tr class="even">
 <td>Popcorn Hack 2</td>
 <td style="text-align: right;">0.15</td>
-<td>Scope the lookup to each row and verify that adding a fourth menu
-item produces a fourth name.</td>
+<td>Scope the lookup to each row and verify that adding a fourth book listing produces a fourth name.</td>
 </tr>
 <tr class="odd">
 <td>Popcorn Hack 3</td>
 <td style="text-align: right;">0.20</td>
-<td>Exclude the sold-out item and the dish at exactly five dollars.
-Confirm that moving the sold-out row leaves the matching dishes
+<td>Exclude the sold-out item and the book at exactly five dollars.
+Confirm that moving the sold-out row leaves the matching books
 unchanged.</td>
 </tr>
 <tr class="even">
 <td>Homework Hack</td>
 <td style="text-align: right;">0.50</td>
-<td>Build the lunch shortlist (0.25), handle missing prices and empty
+<td>Build the book shortlist (0.25), handle missing prices and empty
 results (0.15), and record the three test outputs with an explanation
 (0.10).</td>
 </tr>
@@ -590,18 +582,17 @@ of the four graded runners and choose <strong>Add to submission</strong>
 for each. Scroll to <strong>Submit Assignment</strong>, check that all
 four are selected and submit.</p>
 <h2 id="6-apply-it-to-your-project">6. Apply It to Your Project</h2>
-<p>Pick a page your project maintains that repeats the same kind of
-record. Identify the element that wraps one record, two fields you could
+<p>Imagine adding an affordable-books list to the FOPL capstone site. Use the sample catalog to sketch how the list would update when a volunteer adds a book or marks the last copy sold. Identify the element that wraps one record, two fields you could
 extract, and one field that might be missing. Explain how you would test
 that the other records still line up.</p>
 <p>Trade scrapers with a partner. Have them change one row without
 telling you which one. Record their input, your prediction and the
 actual output. If your prediction was wrong, explain the difference and
 rerun the test after your edit.</p>
-<div class="code-runner-container reflection-runner-container" data-bundled="false" data-runner-id="lunch-reflection-1" data-runner-kind="reflection" data-storage-key="lunch-reflection-1" id="runner-lunch-reflection-1">
+<div class="code-runner-container reflection-runner-container" data-bundled="false" data-runner-id="fopl-reflection-1" data-runner-kind="reflection" data-storage-key="fopl-reflection-1" id="runner-fopl-reflection-1">
 <div class="challenge-box">
 <h3>Reflection #2</h3>
-<p>The café renames the item-name class to dish. Which line in your scraper breaks, and what is the smallest edit that fixes it?</p>
+<p>The catalog maintainer renames the book-title class to title. Which line in your scraper breaks, and what is the smallest edit that fixes it?</p>
 </div>
 <div class="editor-container">
 <div class="control-panel">
@@ -658,6 +649,6 @@ ${e[++n].trim()}`,r+=e[n].length;if(!c.includes(l)){/@(?:provides|dependency|end
 `).length}`),this.charCountSpan&&(this.charCountSpan.textContent=`Characters: ${e.length}`)}updateStatus(e){this.statusElement&&(this.statusElement.textContent=e)}};var R=class{constructor(e=""){this.storageKey=e}get(e=""){if(!this.storageKey)return e;let t=localStorage.getItem(this.storageKey);return t!==null?t:e}save(e=""){return this.storageKey&&localStorage.setItem(this.storageKey,e),e}clear(){this.storageKey&&localStorage.removeItem(this.storageKey)}};var I=class{constructor(e,t={}){if(!e)throw new Error("BaseRunner requires a container element");this.container=e,this.containerId=e.id,this.storageKey=t.storageKey||e.dataset.storageKey||"",this.statusSelector=t.statusSelector||".status-text",this.editor=null,this.defaultCode="",this.initialCode="",this.currentCode="",this.trackStats=!0,this.codeListeners=new Set,this.storage=new R(this.storageKey),this.stats=new H(e,{statusSelector:this.statusSelector}),this.editorManager=new T(e,{containerId:this.containerId,onChange:r=>{this.currentCode=r,this.codeListeners.forEach(n=>n(r)),this.trackStats&&this.stats.updateFromCode(r)}})}applyScopedStyle(e){return this.editorManager.applyScopedStyle(e)}setCodeMirrorHeight(e="300px"){return this.editorManager.setCodeMirrorHeight(e)}setOutputHeight(e,t=""){if(t)return this.applyScopedStyle(`#${this.containerId} ${e} { min-height: ${t}; max-height: ${t}; height: ${t}; }`)}getStoredValue(e=""){return this.storage.get(e)}initializeEditor({defaultCode:e="",editorHeight:t="",enabled:r=!0,fallbackCode:n="",codeMirrorOptions:s={},trackStats:c=!0,plainText:l=!1}={}){this.defaultCode=e??"";try{this.initialCode=this.getStoredValue(this.defaultCode)}catch(i){console.error(`Runner ${this.containerId}: stored source could not be read`,i),this.updateStatus(`Stored source unavailable: ${i.message}`),this.initialCode=this.defaultCode}return this.currentCode=this.initialCode||n||"",this.trackStats=c,this.editor=this.editorManager.initialize({initialCode:this.currentCode,editorHeight:t,enabled:r,fallbackCode:n,codeMirrorOptions:s,trackChanges:!0,plainText:l}),this.trackStats&&this.stats.updateFromCode(this.currentCode),this.dependencies?.destroy(),this.dependencies=r&&!l?z(this,s.mode):null,this.editor}getValue(){return this.editorManager.getValue(this.currentCode??this.initialCode??this.defaultCode??"")}setValue(e=""){this.currentCode=e,this.editorManager.setValue(e),this.editor||this.codeListeners.forEach(t=>t(e)),this.trackStats&&this.stats.updateFromCode(e)}onCodeChange(e){return this.codeListeners.add(e),()=>this.codeListeners.delete(e)}updateStats(){this.stats.updateFromCode(this.getValue())}updateStatus(e){this.stats.updateStatus(e)}saveToStorage(e=this.getValue()){this.currentCode=e;let t=this.storage.save(e);return this.dependencies?.saved(e),t}clearStorage(){this.storage.clear(),this.dependencies?.cleared()}flashButton(e,t="\u2714",r=2e3){K.flash(e,t,r)}getHookElement(e,t=""){if(!e)return t?this.container.querySelector(t):null;let r=this.container.querySelector(`[data-hook="${e}"]`);return r||(t?this.container.querySelector(t):null)}bindButton(e,t,r=""){let n=this.getHookElement(r,e);return n?(typeof t=="function"&&n.addEventListener("click",s=>{s.preventDefault(),t(s,n)}),n):null}bindEditorButtons({resetValue:e=this.defaultCode,onClear:t,onSave:r,onCopy:n,saveAction:s,canClear:c,clearFeedback:l="\u2714",saveFeedback:i="\u2714 Saved",copyFeedback:u="\u2714 Copied",feedbackDuration:d=2e3}={}){let h=this.getHookElement("clear",".clearStorageBtn");h&&h.addEventListener("click",()=>{typeof c=="function"&&!c()||(this.clearStorage(),this.setValue(e||""),typeof t=="function"&&t(),this.flashButton(h,l,d))});let p=this.getHookElement("save",".saveBtn");p&&p.addEventListener("click",async()=>{p.disabled=!0;try{typeof s=="function"?await s():this.saveToStorage(),typeof r=="function"&&await r(),this.flashButton(p,i,d)}catch(v){console.error(`Runner ${this.containerId}: save failed`,v),this.updateStatus(`Save failed: ${v.message}`)}finally{p.disabled=!1}});let S=this.getHookElement("copy",".copyBtn");S&&S.addEventListener("click",()=>{let v=this.getValue();navigator.clipboard.writeText(v).then(()=>{typeof n=="function"&&n(v),this.flashButton(S,u,d)}).catch($=>{console.warn(`Runner ${this.containerId}: copy failed`,$)})})}bindShortcut(e){this.editorManager.bindShortcut(e)}};var D=class{constructor({editor:e,outputElement:t}={}){this.editor=e,this.outputElement=t}stop(){this.outputElement&&(this.outputElement.innerHTML="")}run(){let e=this.editor?.getValue?.()||"",t=this.outputElement;if(!t)throw new Error("HtmlExecutor requires an output element");t.removeAttribute("style"),t.innerHTML=e,this.runScripts(),t.dispatchEvent(new CustomEvent("runner:rendered",{bubbles:!0,detail:{code:e,outputElement:t}}))}runScripts(){let e=this.outputElement;e.querySelectorAll("script").forEach(t=>{if(t.src||t.type==="module"){let r=document.createElement("script");[...t.attributes].forEach(n=>r.setAttribute(n.name,n.value)),r.textContent=t.textContent,t.replaceWith(r);return}try{new Function("outputElement",t.textContent)(e)}catch(r){let n=document.createElement("div");n.className="ocs__callout",n.textContent=`Script error: ${r.message}`,e.appendChild(n)}})}};var W="ABCD";function j(o,e){let t=e.filter(n=>n!==null).length,r=o.filter((n,s)=>e[s]===n.answer).length;return{answered:t,correct:r}}function Y(o,e){let{correct:t}=j(o,e),r=e.map(s=>s===null?"-":W.charAt(s)).join(","),n=o.map((s,c)=>{let l=e[c],i=[`Question ${c+1}: ${s.q}`];return s.code&&i.push(s.code),l===null?i.push("Last saved answer: none","Result: not answered"):(i.push(`Last saved answer: ${W.charAt(l)}. ${s.choices[l]}`),i.push(`Result: ${l===s.answer?"correct":"incorrect"}`)),i.join(`
 `)});return[`Score: ${t}/${o.length} | answers: ${r}`,...n].join(`
 
-`)}function O(o,e){let t=e.map(()=>null);if(!o)return t;let r;try{r=JSON.parse(o)}catch(n){return console.warn("MCQ runner: saved answers were unreadable, starting over",n),t}return Array.isArray(r)?t.map((n,s)=>Number.isInteger(r[s])&&e[s].choices[r[s]]!==void 0?r[s]:null):t}function Z(o,e,t,r){let n=O(o,e);return n[t]=r,n}function w(o,e,t){let r=document.createElement(o);return e&&(r.className=e),t!==void 0&&(r.textContent=t),r}function Q(o,e){let t=o.querySelector("[data-mcq-root]"),{storageKey:r}=o.dataset,n=`${r}_picks`,s=o.dataset.bundled==="true"?"Sent with your code if you add it to your submission and click Submit Code.":"Saved on this device.",c=O(localStorage.getItem(n),e),l=0,i=w("ul","mcq-runner-tabs"),u=e.map((f,m)=>{let a=w("button","mcq-runner-tab",`Q${m+1}`);a.type="button",a.addEventListener("click",()=>M(m));let g=w("li");return g.appendChild(a),i.appendChild(g),a}),d=w("div"),h=w("p","ocs__dnd-progress");h.setAttribute("role","status"),t.append(i,d,h);function p(f){let m=e[f];return c[f]===null?"":c[f]===m.answer?"Correct.":`Not quite. Try again.${m.ref?` (Review ${m.ref}.)`:""}`}function S(f){return c[f]===null?null:c[f]===e[f].answer?"correct":"wrong"}function v(){u.forEach((a,g)=>{let b=S(g);a.classList.toggle("is-active",g===l),a.classList.toggle("is-correct",b==="correct"),a.classList.toggle("is-wrong",b==="wrong"),a.setAttribute("aria-label",`Question ${g+1}${b?`, ${b}`:""}`),g===l?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")});let{answered:f,correct:m}=j(e,c);h.textContent=f===0?"No answers saved yet. Checking an answer saves it.":`Saved ${f} of ${e.length} answers, ${m} correct. ${s}`}function $(f,m){let a=Z(localStorage.getItem(n),e,f,m);localStorage.setItem(r,Y(e,a)),localStorage.setItem(n,JSON.stringify(a)),c.splice(0,c.length,...a)}function M(f){l=f;let m=e[f];if(d.replaceChildren(),d.appendChild(w("p","ocs__dnd-progress",`Question ${f+1} of ${e.length}`)),d.appendChild(w("p","ocs__dnd-status",m.q)),m.code){let C=w("pre");C.appendChild(w("code","",m.code)),d.appendChild(C)}let a=c[f],g=w("form"),b=w("div","ocs__dnd-panel"),x=m.choices.map((C,k)=>{let B=w("button","ocs__drop-btn",`${W.charAt(k)}. ${C}`);return B.type="button",B.addEventListener("click",()=>{a=k,E()}),b.appendChild(B),B}),q=w("p","ocs__dnd-progress",p(f));q.setAttribute("aria-live","polite");let V=w("div"),y=w("button","ocs__dnd-reset","Check answer");if(y.type="submit",V.appendChild(y),f+1<e.length){let C=w("button","ocs__dnd-reset","Next question");C.type="button",C.addEventListener("click",()=>M(f+1)),V.append(" ",C)}g.append(b,q,V);function E(){x.forEach((C,k)=>{C.classList.toggle("is-over",k===a),C.setAttribute("aria-pressed",String(k===a))})}function A(){c[f]===m.answer&&(x.forEach(C=>{C.disabled=!0}),x[m.answer].classList.add("is-filled"),m.why&&x[m.answer].appendChild(w("small","mcq-runner-why",m.why)),y.remove())}g.addEventListener("submit",C=>{if(C.preventDefault(),a===null){q.textContent="Pick an answer first.";return}try{$(f,a)}catch(k){console.error(`MCQ ${o.id}: answer could not be saved`,k),q.textContent=`Could not save your answer: ${k.message}`;return}q.textContent=p(f),A(),v()}),d.appendChild(g),E(),A(),v()}M(0)}Q(document.querySelector("#lunch-quiz"),[{q:"Grilled Cheese has no price. How can you keep the price of Fries from being assigned to it?",choices:["Collect all prices and match them to menu names by position.","Look for the price inside each menu row and skip rows with no price.","Treat a missing price as zero."],answer:1},{q:"Which condition finds every priced item under five dollars?",choices:["Number(price.dataset.cents) <= 500",'price.textContent === "$4.99"',"Number(price.dataset.cents) < 500"],answer:2},{q:"The downloaded HTML contains an empty menu, but the live page shows dishes. What should you check first?",choices:["Whether JavaScript loads the menu after the initial request.","Whether every dish is a sandwich.","Whether the displayed prices include a dollar sign."],answer:0}]);for(let o of document.querySelectorAll(".ui-runner-container")){let e=JSON.parse(o.dataset.defaultCode),t=new I(o,{storageKey:o.dataset.storageKey});t.initializeEditor({defaultCode:e,codeMirrorOptions:{lineNumbers:!0,mode:"htmlmixed",theme:"darcula",indentUnit:2}});let r=new D({editor:t,outputElement:o.querySelector(".ui-output")});t.bindEditorButtons({resetValue:e,onClear:()=>r.stop(),saveFeedback:"\u2714",copyFeedback:"\u2714"}),t.bindButton("",()=>r.run(),"run"),t.bindShortcut(()=>r.run()),o.querySelector("[data-hook=reset]").onclick=()=>r.stop()}(function(){let o=document.getElementById("runner-lunch-reflection-0");if(!o)return;let e=o.dataset.storageKey,t=`${e}_draft`,r=o.dataset.bundled==="true",n=new I(o,{storageKey:e});n.initializeEditor({plainText:!0});let s=o.querySelector(".editor-textarea");s.placeholder="Write your answer in full sentences...",s.spellcheck=!0,s.setAttribute("aria-label",o.querySelector(".challenge-box h3")?.textContent.trim()||"Reflection answer"),s.style.height="180px";let c=o.querySelector(".wordCount"),l=localStorage.getItem(t);l!==null&&n.setValue(l);function i(){return(localStorage.getItem(e)||"").trim()}function u(){let d=n.getValue().trim(),h=d?d.split(/\s+/).length:0;c.textContent=`Words: ${h}`,i()?i()!==d?n.updateStatus("Changed since you submitted. Click Submit to update your answer."):n.updateStatus(r?"\u2714 Submitted. Sent with your code if you add it to your submission and click Submit Code.":"\u2714 Submitted. Saved on this device."):n.updateStatus(d?"Draft saved on this device, not submitted yet":"")}n.onCodeChange(d=>{localStorage.setItem(t,d),u()}),n.bindButton("",(d,h)=>{let p=n.getValue().trim();if(!p){n.updateStatus("\u26A0\uFE0F Write an answer before submitting."),s.focus();return}try{n.saveToStorage(p),localStorage.removeItem(t)}catch(S){console.error(`Reflection ${o.id}: answer could not be saved`,S),n.updateStatus(`\u274C Could not save your answer: ${S.message}`);return}n.flashButton(h,"\u2714"),u()},"submit"),n.bindEditorButtons({resetValue:"",copyFeedback:"\u2714",onClear:()=>{localStorage.removeItem(t),u()}}),u()})();(function(){let o=document.getElementById("runner-lunch-reflection-1");if(!o)return;let e=o.dataset.storageKey,t=`${e}_draft`,r=o.dataset.bundled==="true",n=new I(o,{storageKey:e});n.initializeEditor({plainText:!0});let s=o.querySelector(".editor-textarea");s.placeholder="Write your answer in full sentences...",s.spellcheck=!0,s.setAttribute("aria-label",o.querySelector(".challenge-box h3")?.textContent.trim()||"Reflection answer"),s.style.height="180px";let c=o.querySelector(".wordCount"),l=localStorage.getItem(t);l!==null&&n.setValue(l);function i(){return(localStorage.getItem(e)||"").trim()}function u(){let d=n.getValue().trim(),h=d?d.split(/\s+/).length:0;c.textContent=`Words: ${h}`,i()?i()!==d?n.updateStatus("Changed since you submitted. Click Submit to update your answer."):n.updateStatus(r?"\u2714 Submitted. Sent with your code if you add it to your submission and click Submit Code.":"\u2714 Submitted. Saved on this device."):n.updateStatus(d?"Draft saved on this device, not submitted yet":"")}n.onCodeChange(d=>{localStorage.setItem(t,d),u()}),n.bindButton("",(d,h)=>{let p=n.getValue().trim();if(!p){n.updateStatus("\u26A0\uFE0F Write an answer before submitting."),s.focus();return}try{n.saveToStorage(p),localStorage.removeItem(t)}catch(S){console.error(`Reflection ${o.id}: answer could not be saved`,S),n.updateStatus(`\u274C Could not save your answer: ${S.message}`);return}n.flashButton(h,"\u2714"),u()},"submit"),n.bindEditorButtons({resetValue:"",copyFeedback:"\u2714",onClear:()=>{localStorage.removeItem(t),u()}}),u()})();document.querySelector("#link-form-blog").addEventListener("submit",o=>{o.preventDefault();let e=document.querySelector("#submission-status-blog");e.setAttribute("role","status"),e.textContent="Preview only. Submit your assignment on the published OCS lesson."});})();
+`)}function O(o,e){let t=e.map(()=>null);if(!o)return t;let r;try{r=JSON.parse(o)}catch(n){return console.warn("MCQ runner: saved answers were unreadable, starting over",n),t}return Array.isArray(r)?t.map((n,s)=>Number.isInteger(r[s])&&e[s].choices[r[s]]!==void 0?r[s]:null):t}function Z(o,e,t,r){let n=O(o,e);return n[t]=r,n}function w(o,e,t){let r=document.createElement(o);return e&&(r.className=e),t!==void 0&&(r.textContent=t),r}function Q(o,e){let t=o.querySelector("[data-mcq-root]"),{storageKey:r}=o.dataset,n=`${r}_picks`,s=o.dataset.bundled==="true"?"Sent with your code if you add it to your submission and click Submit Code.":"Saved on this device.",c=O(localStorage.getItem(n),e),l=0,i=w("ul","mcq-runner-tabs"),u=e.map((f,m)=>{let a=w("button","mcq-runner-tab",`Q${m+1}`);a.type="button",a.addEventListener("click",()=>M(m));let g=w("li");return g.appendChild(a),i.appendChild(g),a}),d=w("div"),h=w("p","ocs__dnd-progress");h.setAttribute("role","status"),t.append(i,d,h);function p(f){let m=e[f];return c[f]===null?"":c[f]===m.answer?"Correct.":`Not quite. Try again.${m.ref?` (Review ${m.ref}.)`:""}`}function S(f){return c[f]===null?null:c[f]===e[f].answer?"correct":"wrong"}function v(){u.forEach((a,g)=>{let b=S(g);a.classList.toggle("is-active",g===l),a.classList.toggle("is-correct",b==="correct"),a.classList.toggle("is-wrong",b==="wrong"),a.setAttribute("aria-label",`Question ${g+1}${b?`, ${b}`:""}`),g===l?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")});let{answered:f,correct:m}=j(e,c);h.textContent=f===0?"No answers saved yet. Checking an answer saves it.":`Saved ${f} of ${e.length} answers, ${m} correct. ${s}`}function $(f,m){let a=Z(localStorage.getItem(n),e,f,m);localStorage.setItem(r,Y(e,a)),localStorage.setItem(n,JSON.stringify(a)),c.splice(0,c.length,...a)}function M(f){l=f;let m=e[f];if(d.replaceChildren(),d.appendChild(w("p","ocs__dnd-progress",`Question ${f+1} of ${e.length}`)),d.appendChild(w("p","ocs__dnd-status",m.q)),m.code){let C=w("pre");C.appendChild(w("code","",m.code)),d.appendChild(C)}let a=c[f],g=w("form"),b=w("div","ocs__dnd-panel"),x=m.choices.map((C,k)=>{let B=w("button","ocs__drop-btn",`${W.charAt(k)}. ${C}`);return B.type="button",B.addEventListener("click",()=>{a=k,E()}),b.appendChild(B),B}),q=w("p","ocs__dnd-progress",p(f));q.setAttribute("aria-live","polite");let V=w("div"),y=w("button","ocs__dnd-reset","Check answer");if(y.type="submit",V.appendChild(y),f+1<e.length){let C=w("button","ocs__dnd-reset","Next question");C.type="button",C.addEventListener("click",()=>M(f+1)),V.append(" ",C)}g.append(b,q,V);function E(){x.forEach((C,k)=>{C.classList.toggle("is-over",k===a),C.setAttribute("aria-pressed",String(k===a))})}function A(){c[f]===m.answer&&(x.forEach(C=>{C.disabled=!0}),x[m.answer].classList.add("is-filled"),m.why&&x[m.answer].appendChild(w("small","mcq-runner-why",m.why)),y.remove())}g.addEventListener("submit",C=>{if(C.preventDefault(),a===null){q.textContent="Pick an answer first.";return}try{$(f,a)}catch(k){console.error(`MCQ ${o.id}: answer could not be saved`,k),q.textContent=`Could not save your answer: ${k.message}`;return}q.textContent=p(f),A(),v()}),d.appendChild(g),E(),A(),v()}M(0)}Q(document.querySelector("#fopl-quiz"),[{q:"The Silent Clock has no price. How can you keep the price of Coastal Trails from being assigned to it?",choices:["Collect all prices and match them to book titles by position.","Look for the price inside each catalog row and skip rows with no price.","Treat a missing price as zero."],answer:1},{q:"Which condition finds every priced item under five dollars?",choices:["Number(price.dataset.cents) <= 500",'price.textContent === "$4.99"',"Number(price.dataset.cents) < 500"],answer:2},{q:"The downloaded HTML contains an empty catalog, but the live page shows books. What should you check first?",choices:["Whether JavaScript loads the catalog after the initial request.","Whether every book is a mystery book.","Whether the displayed prices include a dollar sign."],answer:0}]);for(let o of document.querySelectorAll(".ui-runner-container")){let e=JSON.parse(o.dataset.defaultCode),t=new I(o,{storageKey:o.dataset.storageKey});t.initializeEditor({defaultCode:e,codeMirrorOptions:{lineNumbers:!0,mode:"htmlmixed",theme:"darcula",indentUnit:2}});let r=new D({editor:t,outputElement:o.querySelector(".ui-output")});t.bindEditorButtons({resetValue:e,onClear:()=>r.stop(),saveFeedback:"\u2714",copyFeedback:"\u2714"}),t.bindButton("",()=>r.run(),"run"),t.bindShortcut(()=>r.run()),o.querySelector("[data-hook=reset]").onclick=()=>r.stop()}(function(){let o=document.getElementById("runner-fopl-reflection-0");if(!o)return;let e=o.dataset.storageKey,t=`${e}_draft`,r=o.dataset.bundled==="true",n=new I(o,{storageKey:e});n.initializeEditor({plainText:!0});let s=o.querySelector(".editor-textarea");s.placeholder="Write your answer in full sentences...",s.spellcheck=!0,s.setAttribute("aria-label",o.querySelector(".challenge-box h3")?.textContent.trim()||"Reflection answer"),s.style.height="180px";let c=o.querySelector(".wordCount"),l=localStorage.getItem(t);l!==null&&n.setValue(l);function i(){return(localStorage.getItem(e)||"").trim()}function u(){let d=n.getValue().trim(),h=d?d.split(/\s+/).length:0;c.textContent=`Words: ${h}`,i()?i()!==d?n.updateStatus("Changed since you submitted. Click Submit to update your answer."):n.updateStatus(r?"\u2714 Submitted. Sent with your code if you add it to your submission and click Submit Code.":"\u2714 Submitted. Saved on this device."):n.updateStatus(d?"Draft saved on this device, not submitted yet":"")}n.onCodeChange(d=>{localStorage.setItem(t,d),u()}),n.bindButton("",(d,h)=>{let p=n.getValue().trim();if(!p){n.updateStatus("\u26A0\uFE0F Write an answer before submitting."),s.focus();return}try{n.saveToStorage(p),localStorage.removeItem(t)}catch(S){console.error(`Reflection ${o.id}: answer could not be saved`,S),n.updateStatus(`\u274C Could not save your answer: ${S.message}`);return}n.flashButton(h,"\u2714"),u()},"submit"),n.bindEditorButtons({resetValue:"",copyFeedback:"\u2714",onClear:()=>{localStorage.removeItem(t),u()}}),u()})();(function(){let o=document.getElementById("runner-fopl-reflection-1");if(!o)return;let e=o.dataset.storageKey,t=`${e}_draft`,r=o.dataset.bundled==="true",n=new I(o,{storageKey:e});n.initializeEditor({plainText:!0});let s=o.querySelector(".editor-textarea");s.placeholder="Write your answer in full sentences...",s.spellcheck=!0,s.setAttribute("aria-label",o.querySelector(".challenge-box h3")?.textContent.trim()||"Reflection answer"),s.style.height="180px";let c=o.querySelector(".wordCount"),l=localStorage.getItem(t);l!==null&&n.setValue(l);function i(){return(localStorage.getItem(e)||"").trim()}function u(){let d=n.getValue().trim(),h=d?d.split(/\s+/).length:0;c.textContent=`Words: ${h}`,i()?i()!==d?n.updateStatus("Changed since you submitted. Click Submit to update your answer."):n.updateStatus(r?"\u2714 Submitted. Sent with your code if you add it to your submission and click Submit Code.":"\u2714 Submitted. Saved on this device."):n.updateStatus(d?"Draft saved on this device, not submitted yet":"")}n.onCodeChange(d=>{localStorage.setItem(t,d),u()}),n.bindButton("",(d,h)=>{let p=n.getValue().trim();if(!p){n.updateStatus("\u26A0\uFE0F Write an answer before submitting."),s.focus();return}try{n.saveToStorage(p),localStorage.removeItem(t)}catch(S){console.error(`Reflection ${o.id}: answer could not be saved`,S),n.updateStatus(`\u274C Could not save your answer: ${S.message}`);return}n.flashButton(h,"\u2714"),u()},"submit"),n.bindEditorButtons({resetValue:"",copyFeedback:"\u2714",onClear:()=>{localStorage.removeItem(t),u()}}),u()})();document.querySelector("#link-form-blog").addEventListener("submit",o=>{o.preventDefault();let e=document.querySelector("#submission-status-blog");e.setAttribute("role","status"),e.textContent="Preview only. Submit your assignment on the published OCS lesson."});})();
 </script></body>
 </html>
